@@ -1,0 +1,79 @@
+schema_version: 1.0.0
+map_source: museum_map
+bounds:
+  frame: map
+  x_min: -6.65
+  y_min: -8.2
+  x_max: 6.45
+  y_max: 2.3
+exhibits:
+- id: exhibit_001
+  frame: map
+  label: 越王勾践剑展柜
+  description: '湖北省博物馆藏越王勾践剑主体展柜。 玻璃展柜正面中心，展柜长 0.9 m、宽 0.4 m，中心约在 (-1.80, 0.50)。
+
+    '
+  pose:
+    x: 0.40999999999999925
+    y: -1.7899999999999991
+  region:
+    x_min: -0.009999999999999787
+    y_min: -2.3499999999999988
+    x_max: 0.6699999999999999
+    y_max: -1.5699999999999994
+  aliases:
+  - exhibit_001
+  - yuewang_goujian_sword
+  - 越王勾践剑
+  - 越王剑
+  metadata:
+    category: bronze_weapon
+    era: 春秋晚期
+    weight_kg: 0.875
+- id: exhibit_002
+  frame: map
+  label: 三星堆金面铜人像展台
+  description: '二号祭祀坑出土金面铜人像，中心圆形展台。 展台中心约在 (3.20, -2.50)，半径约 0.6 m。
+
+    '
+  pose:
+    x: 0.6299999999999999
+    y: 0.5500000000000007
+  aliases:
+  - exhibit_002
+  - sanxingdui_golden_head
+  - 三星堆金面铜人像
+  - 三星堆铜人像
+  - 金面铜人像
+  metadata:
+    category: bronze_statue
+    era: 商代晚期
+    height_cm: 41
+  region:
+    x_min: 0.4300000000000006
+    y_min: 0.23000000000000043
+    x_max: 0.8899999999999997
+    y_max: 0.8699999999999992
+- id: exhibit_003
+  frame: map
+  label: 后母戊鼎展台
+  description: '商代晚期青铜礼器，单体展台靠墙。 展台中心约在 (-4.00, -5.00)。
+
+    '
+  pose:
+    x: -0.29000000000000004
+    y: 0.6900000000000013
+  region:
+    x_min: -0.5700000000000003
+    y_min: 0.41000000000000014
+    x_max: 0.09000000000000075
+    y_max: 0.9700000000000006
+  aliases:
+  - exhibit_003
+  - houmuwu_ding
+  - 司母戊鼎
+  - 后母戊鼎
+  metadata:
+    category: bronze_ritual
+    era: 商代晚期
+    weight_kg: 832.84

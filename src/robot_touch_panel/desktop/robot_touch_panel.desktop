@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=机器人控制面板
+Comment=Robot touch control panel
+Exec=/root/robot_ws/src/robot_touch_panel/scripts/start_touch_panel.sh
+Icon=/root/robot_ws/src/robot_touch_panel/assets/robot_touch_panel.svg
+Terminal=false
+Categories=Utility;

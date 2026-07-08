@@ -1,0 +1,9 @@
+schema_version: 1.0.0
+map_source: museum_map_v4
+bounds:
+  frame: map
+  x_min: -3.98
+  y_min: -16.0
+  x_max: 18.17
+  y_max: -0.3
+exhibits: []

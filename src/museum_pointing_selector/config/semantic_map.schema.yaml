@@ -1,0 +1,124 @@
+# =============================================================================
+#  museum_pointing_selector :: semantic_map.schema.yaml
+# -----------------------------------------------------------------------------
+#  Schema for the operator-authored exhibit semantic map.
+#
+#  This file is the human-readable, versionable spec. The executable
+#  validator lives at:
+#    museum_pointing_selector/museum_pointing_selector/semantic_map_validator.py
+#
+#  Conformance is enforced by the validator. This file documents the rules
+#  so operators and future agents can edit annotations correctly.
+# =============================================================================
+
+schema_version: "1.0.0"
+schema_doc: |
+  Each operator-authored semantic-map file MUST be a YAML 1.1/1.2 document
+  containing an `exhibits` list. The validator MUST reject the file if any
+  rule below is violated.
+
+# -----------------------------------------------------------------------------
+# Frames that are recognised by the pointing selector. Any exhibit declaring
+# a frame outside this list is rejected (R5).
+# -----------------------------------------------------------------------------
+allowed_frames:
+  - map
+  - odom
+  - base_link
+  - base_footprint
+  - camera_link
+
+# -----------------------------------------------------------------------------
+# Pattern a valid exhibit ID must match. Keeps IDs filesystem-/shell-safe.
+# -----------------------------------------------------------------------------
+id_pattern: "^[a-z0-9_]+$"
+
+# -----------------------------------------------------------------------------
+# Default map-space world bounds used for out-of-bounds checks (R10).
+# Derived from src/originbot_navigation/maps/museum_map.yaml:
+#   origin:  [-6.65, -8.2, 0]
+#   resolution: 0.05 m/px
+#   image: 262 x 210 px  =>  13.1 m x 10.5 m
+#   => x in [-6.65, 6.45], y in [-8.2, 2.3]
+# A semantic-map file may override these via a top-level `bounds:` block.
+# -----------------------------------------------------------------------------
+default_bounds:
+  frame: map
+  x_min: -6.65
+  y_min: -8.20
+  x_max:  6.45
+  y_max:  2.30
+
+# -----------------------------------------------------------------------------
+# Field-level rules
+# -----------------------------------------------------------------------------
+required_fields:
+  - id
+  - frame
+  - label
+
+optional_fields:
+  - description
+  - pose          # 2D point in `frame`; use this for narrow exhibits
+  - region        # 2D axis-aligned rectangle in `frame`; use for wide ones
+  - aliases       # list[str], useful for cross-checking museum_guide aliases
+  - metadata      # free-form map[str, scalar]; not used by geometry
+
+# -----------------------------------------------------------------------------
+# pose sub-schema
+# -----------------------------------------------------------------------------
+pose_schema:
+  required: [x, y]      # floats, world units (metres)
+  optional: [yaw]       # float, radians, in `frame`
+  notes: |
+    `yaw` is treated as an optional heading. Negative and >2*pi values are
+    accepted; the resolver normalises yaw internally.
+
+# -----------------------------------------------------------------------------
+# region sub-schema
+# -----------------------------------------------------------------------------
+region_schema:
+  required: [x_min, y_min, x_max, y_max]
+  notes: |
+    Rectangle is half-open in the validator: x_min MUST be <= x_max and
+    y_min MUST be <= y_max.
+
+# -----------------------------------------------------------------------------
+# Validation rules (numbered, must match the validator)
+# -----------------------------------------------------------------------------
+rules:
+  R1_yaml_parse:        "Top-level YAML must parse; missing file raises SemanticMapError."
+  R2_root_shape:        "Document must contain an `exhibits` key whose value is a list."
+  R3_required_fields:   "Each entry must include `id`, `frame`, `label` (R3 in validator)."
+  R4_unique_ids:        "Exhibit `id` values must be unique across the file (no duplicates)."
+  R5_id_pattern:        "Each `id` must match `id_pattern`."
+  R6_allowed_frames:    "Each `frame` must be in `allowed_frames`."
+  R7_pose_or_region:    "At least one of `pose` or `region` must be present per entry."
+  R8_pose_shape:        "If `pose` is present, it must contain finite `x` and `y`; `yaw` is optional."
+  R9_region_shape:      "If `region` is present, it must contain finite x_min/y_min/x_max/y_max with x_min<=x_max and y_min<=y_max."
+  R10_finite_numbers:   "All numeric coordinate values must be finite (no NaN/Inf)."
+  R11_within_bounds:    "All x/y coordinates must lie inside the configured `bounds`."
+
+# -----------------------------------------------------------------------------
+# Reference: a trivial example entry. The real sample lives in
+# `semantic_map.yaml` (this directory) and is what task-2 evidence exercises.
+# -----------------------------------------------------------------------------
+example_entry:
+  id: example_id
+  frame: map
+  label: "Example exhibit"
+  description: "Replace this with operator-collected text."
+  pose:
+    x: 0.0
+    y: 0.0
+    yaw: 0.0
+  region:
+    x_min: -0.5
+    y_min: -0.5
+    x_max:  0.5
+    y_max:  0.5
+  aliases:
+    - example_id
+    - exhibit_example
+  metadata:
+    category: bronze

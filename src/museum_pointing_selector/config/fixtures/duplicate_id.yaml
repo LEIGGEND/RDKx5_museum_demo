@@ -1,0 +1,22 @@
+# Invalid fixture: duplicate exhibit IDs.
+# Expected: validator must reject with R4 (unique_ids) failure.
+schema_version: "1.0.0"
+exhibits:
+- id: exhibit_001
+  frame: map
+  label: 越王勾践剑展柜
+  pose:
+    x: -1.8
+    y:  0.5
+- id: exhibit_002
+  frame: map
+  label: 三星堆金面铜人像展台
+  pose:
+    x: 3.2
+    y: -2.5
+- id: exhibit_001   # <-- duplicate of the first entry
+  frame: map
+  label: 重复条目
+  pose:
+    x: -2.0
+    y:  0.4

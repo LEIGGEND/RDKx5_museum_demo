@@ -1,0 +1,39 @@
+# ===========================================================
+# SpeexDSP Configuration for sensevoice_ros2
+# ===========================================================
+# 这个配置文件控制录音管线中的实时降噪和自动增益控制。
+# 所有参数均可通过 launch 文件或 ros2 param 覆盖。
+#
+# 修改后重启 sensevoice_ros2 即可生效，无需重新编译。
+
+sensevoice_ros2:
+  ros__parameters:
+
+    # --- SpeexDSP 总开关 ---
+    # true:  启用所有 SpeexDSP 处理
+    # false: 完全跳过（原始音频直接送给 ASR）
+    speex_enable: true
+
+    # --- 噪声抑制 (Noise Suppression) ---
+    # true:  启用降噪（滤除稳态背景噪声，如风扇声、空调声）
+    # false: 不做降噪
+    speex_denoise: true
+
+    # 降噪强度 (dB), 负值, 越小降噪越强
+    #   -5  = 轻度 (几乎不伤语音)
+    #  -15  = 标准 (推荐均衡值)
+    #  -25  = 强力 (Top-1 参数, 噪声大时使用)
+    #  -35  = 极限 (可能损伤语音细节)
+    speex_denoise_level: -25
+
+    # --- 自动增益控制 (AGC) ---
+    # true:  启用 AGC (自动放大安静语音片段)  
+    # false: 不做自动增益
+    speex_agc: true
+
+    # AGC 目标幅度 (int16 线性值, 1~32767)
+    #  4000  = 轻声
+    #  8000  = 中等 (推荐, Top-1 参数)
+    # 12000  = 响亮 
+    # 16000  = 非常响
+    speex_agc_level: 8000

@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch DRM HDMI connector state for recovery
+
+[Path]
+PathChanged=/sys/class/drm/card0-HDMI-A-1/status
+Unit=robot-hdmi-recover.service
+
+[Install]
+WantedBy=multi-user.target

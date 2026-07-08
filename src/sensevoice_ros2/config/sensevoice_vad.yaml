@@ -1,0 +1,8 @@
+sensevoice_ros2:
+  ros__parameters:
+    vad_threshold: 0.35
+    vad_neg_threshold: 0.25
+    vad_min_speech_duration_ms: 150
+    vad_max_speech_duration_ms: 7000
+    vad_min_silence_duration_ms: 180
+    vad_speech_pad_ms: 100

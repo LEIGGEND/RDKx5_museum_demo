@@ -1,0 +1,14 @@
+serial:
+  baudrate: 230400
+  ports:
+    - /dev/ttyACM0
+    - /dev/ttyTHS1
+    - /dev/ttyUSB0
+ui:
+  fullscreen: false
+  initial_brightness: 128
+  brightness_step: 16
+  effect_speed: 5
+  effect_period: 5
+chassis:
+  low_speed_m_s: 0.05

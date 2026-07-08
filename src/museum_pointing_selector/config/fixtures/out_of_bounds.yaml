@@ -1,0 +1,27 @@
+# Invalid fixture: out-of-bounds pose and region.
+# Expected: validator must reject with R11 (within_bounds) failures.
+schema_version: "1.0.0"
+exhibits:
+  - id: exhibit_002
+    frame: map
+    label: 越界 pose
+    pose:
+      x: 100.0     # way past x_max = 6.45
+      y: -2.5
+  - id: exhibit_003
+    frame: map
+    label: 越界 region
+    pose:
+      x: 0.0
+      y: 0.0
+    region:
+      x_min:  5.0
+      y_min: -3.0
+      x_max:  9.5    # > x_max
+      y_max:  1.0
+  - id: exhibit_001
+    frame: map
+    label: NaN pose
+    pose:
+      x: .nan        # not finite
+      y: 0.5

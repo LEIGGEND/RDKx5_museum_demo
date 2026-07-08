@@ -1,0 +1,11 @@
+import sys
+from pathlib import Path
+
+
+_PKG_ROOT = Path(__file__).resolve().parents[1]
+_SRC_ROOT = _PKG_ROOT.parent
+
+for path in (_PKG_ROOT,):
+    text = str(path)
+    if text not in sys.path:
+        sys.path.insert(0, text)

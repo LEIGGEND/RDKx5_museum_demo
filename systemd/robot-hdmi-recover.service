@@ -1,0 +1,12 @@
+[Unit]
+Description=Robot HDMI hotplug recovery
+After=lightdm.service
+Wants=lightdm.service
+
+[Service]
+Type=oneshot
+Environment=ROBOT_DISPLAY_CONNECTOR=HDMI-1
+Environment=ROBOT_DISPLAY_NAME=:0
+Environment=ROBOT_DISPLAY_SESSION_USER=sunrise
+Environment=ROBOT_DISPLAY_SETTLE_SECONDS=2
+ExecStart=/root/robot_ws/scripts/robot_display_ctl.sh recover

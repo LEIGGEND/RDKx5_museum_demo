@@ -1,0 +1,16 @@
+# Invalid fixture: bad frame value.
+# Expected: validator must reject with R6 (allowed_frames) failure.
+schema_version: "1.0.0"
+exhibits:
+  - id: exhibit_002
+    frame: marshmallow_land    # not in allowed_frames
+    label: 三星堆金面铜人像展台
+    pose:
+      x: 3.2
+      y: -2.5
+  - id: exhibit_003
+    frame: 12345               # not a valid frame string at all
+    label: 后母戊鼎展台
+    pose:
+      x: -4.0
+      y: -5.0

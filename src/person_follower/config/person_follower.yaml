@@ -1,0 +1,24 @@
+person_follower:
+  ros__parameters:
+    detection_topic: /hobot_mono2d_body_detection
+    cmd_vel_topic: /cmd_vel
+    image_width: 800.0
+    image_height: 600.0
+    target_height_ratio: 0.75
+    deadband_x_ratio: 0.06
+    deadband_height_ratio: 0.05
+    linear_kp: 0.7
+    angular_kp: 1.2
+    max_linear_speed: 0.25
+    max_angular_speed: 0.8
+    min_confidence: 0.0
+    target_timeout_sec: 0.6
+    control_rate_hz: 10.0
+    person_target_types:
+      - person
+      - body
+      - 人体
+    person_roi_types:
+      - body
+      - person
+      - 人体

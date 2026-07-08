@@ -1,0 +1,36 @@
+build/
+install/
+log/
+.omo/
+*.pyc
+__pycache__/
+.pytest_cache/
+
+# Vendored third-party build outputs
+src/llama.cpp/build/
+
+# Large vendored or model assets excluded from the GitHub snapshot
+src/llama.cpp/
+src/sensevoice_ros2/SenseVoiceGGUF/
+src/hobot_tts/wetts/
+src/matcha_tts/*.onnx
+src/matcha_tts/*.fst
+src/museum_guide/audio/prerecorded/
+
+# Internal engineering material excluded from the public snapshot
+AGENTS.md
+CLAUDE.md
+docs/agent_workflow/
+docs/project_memory/
+docs/superpowers/
+plans/
+
+# Local demo media and generated diagrams
+demo_*.wav
+music.mp3
+frames_*.gv
+frames_*.pdf
+solver.bin
+
+# Local backups
+*.bak*

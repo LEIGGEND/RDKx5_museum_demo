@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>导览健康页</title>
+<style>
+  :root {
+    --bg: #111827;
+    --panel: #1f2937;
+    --panel-soft: #243244;
+    --text: #f9fafb;
+    --muted: #9ca3af;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --line: rgba(255,255,255,0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: linear-gradient(180deg, #0b1220 0%, #111827 100%);
+    color: var(--text);
+  }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .title {
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .links {
+    display: flex;
+    gap: 10px;
+  }
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: rgba(31, 41, 55, 0.94);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+  }
+  .span-4 { grid-column: span 4; }
+  .span-6 { grid-column: span 6; }
+  .span-8 { grid-column: span 8; }
+  .span-12 { grid-column: span 12; }
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+  }
+  .big {
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .muted {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .summary {
+    background: var(--panel-soft);
+    border-radius: 12px;
+    padding: 14px;
+    line-height: 1.6;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .pill.ok { background: rgba(52,211,153,0.15); color: var(--ok); }
+  .pill.warn { background: rgba(251,191,36,0.15); color: var(--warn); }
+  .pill.bad { background: rgba(248,113,113,0.15); color: var(--bad); }
+  .status-list {
+    display: grid;
+    gap: 10px;
+  }
+  .status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .status-name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    word-break: break-all;
+  }
+  .kv {
+    display: grid;
+    gap: 10px;
+  }
+  .kv-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .kv-item:last-child { border-bottom: none; }
+  .kv-key { color: var(--muted); }
+  .footer {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  @media (max-width: 960px) {
+    .span-4, .span-6, .span-8, .span-12 { grid-column: span 12; }
+    .header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <div class="title">博物馆导览健康页</div>
+      <div class="subtitle">集中查看当前展品、导航阶段、TTS 忙闲和关键节点在线状态</div>
+    </div>
+    <div class="links">
+      <a class="btn" href="/index.html">导览主页</a>
+      <a class="btn" href="/api/health" target="_blank" rel="noreferrer">查看 JSON</a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card span-4">
+      <h2>当前展品</h2>
+      <div class="big" id="exhibit-name">等待识别</div>
+      <div class="muted" id="exhibit-id">暂无展品</div>
+      <div class="footer" id="sign-meta">最近识别：暂无</div>
+    </div>
+
+    <div class="card span-4">
+      <h2>导航阶段</h2>
+      <div class="summary" id="navigation-summary">等待导航状态</div>
+      <div class="footer" id="navigation-updated">最近更新：暂无</div>
+    </div>
+
+    <div class="card span-4">
+      <h2>语音播报</h2>
+      <div id="tts-pill" class="pill warn">未知</div>
+      <div class="footer" id="tts-updated">最近更新：暂无</div>
+    </div>
+
+    <div class="card span-6">
+      <h2>关键节点</h2>
+      <div class="status-list" id="node-list"></div>
+    </div>
+
+    <div class="card span-6">
+      <h2>关键话题</h2>
+      <div class="status-list" id="topic-list"></div>
+    </div>
+
+    <div class="card span-12">
+      <h2>系统概览</h2>
+      <div class="kv">
+        <div class="kv-item"><span class="kv-key">在线节点数</span><span id="node-count">0</span></div>
+        <div class="kv-item"><span class="kv-key">在线话题数</span><span id="topic-count">0</span></div>
+        <div class="kv-item"><span class="kv-key">健康快照时间</span><span id="generated-at">暂无</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function formatTime(value) {
+  return value || '暂无';
+}
+
+function renderStatusList(elementId, items) {
+  const container = document.getElementById(elementId);
+  container.innerHTML = '';
+
+  if (!items || !items.length) {
+    container.innerHTML = '<div class="muted">暂无数据</div>';
+    return;
+  }
+
+  items.forEach(function(item) {
+    const row = document.createElement('div');
+    row.className = 'status-row';
+    row.innerHTML =
+      '<span class="status-name">' + item.name + '</span>' +
+      '<span class="pill ' + (item.online ? 'ok' : 'bad') + '">' +
+      (item.online ? '在线' : '离线') + '</span>';
+    container.appendChild(row);
+  });
+}
+
+function renderTts(tts) {
+  const pill = document.getElementById('tts-pill');
+  if (tts && tts.busy === true) {
+    pill.className = 'pill ok';
+    pill.textContent = '播报中';
+  } else if (tts && tts.busy === false) {
+    pill.className = 'pill warn';
+    pill.textContent = '空闲';
+  } else {
+    pill.className = 'pill bad';
+    pill.textContent = '未知';
+  }
+  document.getElementById('tts-updated').textContent = '最近更新：' + formatTime(tts && tts.updated_at);
+}
+
+function renderHealth(data) {
+  const exhibit = data.current_exhibit || {};
+  document.getElementById('exhibit-name').textContent = exhibit.name || '等待识别';
+  document.getElementById('exhibit-id').textContent = exhibit.exhibit_id || '暂无展品';
+  document.getElementById('sign-meta').textContent =
+    '最近识别：' + (data.sign && data.sign.last_payload ? data.sign.last_payload : '暂无') +
+    ' · ' + formatTime(data.sign && data.sign.updated_at);
+
+  document.getElementById('navigation-summary').textContent =
+    (data.navigation && data.navigation.summary) || '等待导航状态';
+  document.getElementById('navigation-updated').textContent =
+    '最近更新：' + formatTime(data.navigation && data.navigation.updated_at);
+
+  renderTts(data.tts || {});
+  renderStatusList('node-list', data.key_nodes || []);
+  renderStatusList('topic-list', data.key_topics || []);
+
+  document.getElementById('node-count').textContent = String(data.node_count || 0);
+  document.getElementById('topic-count').textContent = String(data.topic_count || 0);
+  document.getElementById('generated-at').textContent = formatTime(data.generated_at);
+}
+
+function renderError(message) {
+  document.getElementById('navigation-summary').textContent = message;
+  document.getElementById('navigation-updated').textContent = '最近更新：请求失败';
+}
+
+async function pollHealth() {
+  try {
+    const response = await fetch('/api/health', { cache: 'no-store' });
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status);
+    }
+    renderHealth(await response.json());
+  } catch (error) {
+    renderError('健康页服务未连接');
+  }
+}
+
+pollHealth();
+setInterval(pollHealth, 1000);
+</script>
+</body>
+</html>

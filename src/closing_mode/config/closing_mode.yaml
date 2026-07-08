@@ -1,0 +1,27 @@
+closing_mode_node:
+  ros__parameters:
+    serial_port: /dev/ttyACM0
+    serial_baudrate: 230400
+    detection_topic: /hobot_mono2d_body_detection
+    state_topic: /closing_mode/state
+    progress_topic: /closing_mode/route_progress
+    police_mode_id: 4
+    light_color_r: 255
+    light_color_g: 0
+    light_color_b: 0
+    light_speed: 5
+    light_period: 5
+    route_forward_distance_m: 0.5
+    route_turn_degrees: 360.0
+    route_final_forward_distance_m: 0.5
+    route_angular_speed_rad_s: 0.5
+    route_linear_speed_m_s: 0.10
+    person_hold_sec: 0.6
+    warning_buzzer_sec: 3.0
+    warning_retrigger_suppress_sec: 1.0
+    cooldown_sec: 5.0
+    announcement_text: '时间到了请离开场馆'
+    tts_topic: /tts_text
+    use_buzzer_long: true
+    tts_publish_hz: 1
+    enable_drive: true

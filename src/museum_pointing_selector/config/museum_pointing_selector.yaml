@@ -1,0 +1,43 @@
+museum_pointing_selector:
+  ros__parameters:
+    # Master disable switch (plan guardrail). Must be false-safe.
+    enable_pointing: true
+
+    # Config / data files resolved via launch arguments at runtime.
+    config_file: ''
+    semantic_map_file: ''
+
+    # TF / frame.
+    camera_frame: camera_optical_frame
+
+    # Stereo input topics (StereoNetNode).
+    stereo_depth_topic: /StereoNetNode/stereonet_depth
+    stereo_pointcloud_topic: /StereoNetNode/stereonet_pointcloud2
+    stereo_left_image_topic: /StereoNetNode/rectify_left_image
+    stereo_camera_info_topic: /StereoNetNode/rectify_left_image/camera_info
+    stereo_depth_search_radius: 1
+    stereo_depth_min_m: 0.05
+    stereo_depth_max_m: 8.0
+
+    # Reuse-first detector input (TROS hand_lmk_detection chain).
+    perception_topic: /hobot_hand_lmk_detection
+
+    # Debug output (intermediate, always published when enabled).
+    debug_topic: /museum_pointing/debug
+    debug_marker_topic: /museum_pointing/debug_markers
+    selection_topic: /museum_pointing/selection
+
+    # Downstream /sign forwarding contract.
+    sign_topic: /sign
+
+    stability_hold_window_sec: 0.5
+    stability_min_confidence: 0.7
+    stability_oscillation_window: 5
+    stability_rearm_idle_sec: 2.0
+
+    selection_top_k: 3
+    selection_min_margin: 0.08
+    selection_min_confidence: 0.55
+
+    stereo_depth_sample_min_valid: 2
+    stereo_depth_sample_max_spread_m: 0.12

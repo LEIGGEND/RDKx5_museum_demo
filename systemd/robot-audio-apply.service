@@ -1,0 +1,12 @@
+[Unit]
+Description=Robot workspace audio profile apply
+After=sound.target wm8960-soundcard.service
+Wants=wm8960-soundcard.service
+
+[Service]
+Type=oneshot
+ExecStart=/root/robot_ws/scripts/robot_audio_ctl.sh apply
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

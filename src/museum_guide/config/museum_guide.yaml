@@ -1,0 +1,191 @@
+museum_guide:
+  ros__parameters:
+    asr_topic: /asr_text
+    tts_topic: /tts_text
+    tts_busy_topic: /museum_guide/tts_busy
+    dialog_state_topic: /museum_guide/dialog_state
+    dialog_active_topic: /museum_guide/dialog_active
+    device_state_topic: /museum_guide/device_state
+    start_speaking_topic: /museum_guide/start_speaking
+    end_speaking_topic: /museum_guide/end_speaking
+    device_state_publish_period_sec: 1.0
+    benchmark_request_topic: /museum_guide/benchmark_request
+    latency_trace_topic: /museum_guide/latency_trace
+    tts_trace_topic: /museum_guide/tts_trace
+    prerecorded_request_topic: /museum_guide/prerecorded_playback
+    prerecorded_enabled: true
+    prerecorded_fallback_to_tts: true
+    prerecorded_catalog_file: config/prerecorded_responses.yaml
+    navigation_status_topic: /museum_navigation/status
+    arrival_event_topic: /museum_navigation/arrival_event
+    sign_topic: /sign
+    pointing_selection_topic: /museum_pointing/selection
+
+    api_key: "sk-adc60dd72c4449ada7f556099801037e"
+    api_key_env: DASHSCOPE_API_KEY
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model: "qwen3.6-flash"
+
+    request_timeout_sec: 20.0
+    enable_streaming_response: false
+    enable_thinking: false
+    max_response_chars: 260
+    max_tts_segment_chars: 90
+    min_streaming_segment_chars: 32
+    tts_chars_per_second: 4.5
+    tts_segment_pause_sec: 0.8
+    asr_resume_margin_sec: 1.5
+    wake_active_window_sec: 8.0
+    dialog_active_window_sec: 20.0
+    auto_start_intro_on_arrival: false
+    expire_guide_session_on_dialog_timeout: false
+    silent_on_speaking_entry: true
+    temperature: 0.4
+    dialog_history_turn_limit: 4
+
+    exhibit_ids:
+      - exhibit_001
+      - exhibit_002
+      - exhibit_003
+    exhibit_names:
+      - 越王勾践剑
+      - 三星堆金面铜人像
+      - 后母戊鼎
+    exhibit_files:
+      - exhibits/yuewang_goujian_sword.md
+      - exhibits/sanxingdui_golden_head.md
+      - exhibits/houmuwu_ding.md
+    exhibit_aliases:
+      - exhibit_001|yuewang_goujian_sword|越王剑|勾践剑
+      - exhibit_002|sanxingdui_golden_head|三星堆金面铜人像|三星堆金面铜人头像|金面铜人像|三星堆铜人像|铜人像
+      - exhibit_003|houmuwu_ding|后母戊鼎|司母戊鼎|私母墓顶|私母物顶|字母屋顶|师母误顶|后目物顶|后补物顶|home屋顶|home戊鼎|home乌顶|后母屋顶|后母乌顶
+    fallback_intros:
+      - 越王勾践剑是春秋晚期青铜剑，1965年出土于湖北江陵望山楚墓。它历经两千多年仍寒光闪闪、锋利如初，剑身铭文证明它是越王勾践自用之剑，是湖北省博物馆的重要国宝。
+      - 三星堆金面铜人像出土于四川广汉三星堆遗址二号祭祀坑，青铜头像覆以纯金面罩，体现了古蜀文明独特的黄金崇拜、祭祀体系和高度青铜铸造水平。
+      - 后母戊鼎是商代晚期青铜礼器，重达832.84千克，是目前已知中国古代最重的单体青铜礼器，代表了商代青铜文明、王权礼制和范铸工艺的巅峰。
+
+    exhibit_id: exhibit_001
+    exhibit_name: 越王勾践剑
+    exhibit_file: exhibits/yuewang_goujian_sword.md
+    exhibit_aliases_legacy:
+      - exhibit_001
+      - yuewang_goujian_sword
+
+    no_exhibit_text: "我还没有当前展品上下文，请先选择展品或等待到达展品。"
+    no_exhibit_followup_text: "我还没有当前展品上下文，请先选择展品或等待到达展品后再追问。"
+    api_key_missing_text: "大模型网关的 API Key 还没有配置。我先为您播报本地展品简介。"
+    gateway_error_text: "云端讲解暂时不可用。我先为您介绍这件展品的基本信息。"
+    fallback_intro: "越王勾践剑是春秋晚期青铜剑，1965年出土于湖北江陵望山楚墓。它历经两千多年仍寒光闪闪、锋利如初，剑身铭文证明它是越王勾践自用之剑，是湖北省博物馆的重要国宝。"
+
+    wake_keywords:
+      - 地瓜地瓜
+      - 你好地瓜
+      - 地瓜
+      - 你好
+    wake_ack_texts:
+      - 我在。
+      - 想让我做什么？
+      - 诶。
+      - 在的。
+    qa_relevance_reference_patterns:
+      - 它
+      - 这个
+      - 这件
+      - 这把
+      - 这尊
+      - 这座
+      - 这幅
+      - 这个展品
+      - 这个文物
+      - 这个藏品
+    qa_relevance_intent_patterns:
+      - 为什么
+      - 怎么
+      - 如何
+      - 多少
+      - 哪里
+      - 哪个
+      - 哪一
+      - 谁
+      - 吗
+      - 呢
+      - 介绍
+      - 讲讲
+      - 说说
+      - 我想知道
+      - 告诉我
+    qa_relevance_standalone_patterns:
+      - 再讲一遍
+      - 再介绍一下
+      - 详细说说
+      - 详细讲讲
+      - 继续讲
+      - 展开讲
+      - 再说说
+    capability_patterns:
+      - 你能做什么
+      - 你会做什么
+      - 有什么功能
+      - 介绍一下你的功能
+    capability_response_text: "我可以讲解当前展品、回答当前展品的问题，也可以带您去指定展品。"
+    navigation_request_patterns:
+      - 带我去
+      - 我要去
+      - 去看
+      - 导航到
+    navigation_direct_match_threshold: 0.90
+    navigation_confirm_match_threshold: 0.60
+    navigation_minimum_candidate_score: 0.45
+    navigation_confirmation_timeout_sec: 8.0
+    navigation_confirm_yes_patterns:
+      - 是
+      - 对
+      - 没错
+      - 好的
+      - 好
+      - 嗯
+    navigation_confirm_no_patterns:
+      - 不是
+      - 不对
+      - 不用
+      - 否
+      - 没有
+    navigation_confirm_template: "您是想去{destination}吗？"
+    navigation_confirm_reprompt_text: "请回答是或不是，或者直接说出您想去的展品名称。"
+    navigation_confirm_cancel_text: "好的，那请您再说一遍想去的展品名称。"
+    navigation_success_template: "好的，我带您去{destination}。请跟我来。"
+    navigation_unknown_text: "我暂时没有这个地点的导航信息，可以先带您去已登记的展品。"
+    dialog_exit_patterns:
+      - 先这样
+      - 结束讲解
+      - 结束介绍
+      - 不问了
+      - 不聊了
+      - 没有问题了
+    dialog_exit_text: "好的，如果您想继续了解这件展品，可以再叫我。"
+    guide_confirmation_timeout_sec: 20.0
+    pointing_active_window_sec: 8.0
+    pointing_selection_min_confidence: 0.55
+    pointing_intro_patterns:
+      - 讲解
+      - 介绍一下
+      - 介绍这个
+      - 讲讲这个
+      - 说说这个
+      - 这是什么
+    arrival_guide_confirm_template: "已经到达{destination}，是否需要我给您讲一讲有关这个展品的介绍？"
+    arrival_guide_yes_patterns:
+      - 是
+      - 对
+      - 好的
+      - 好
+      - 讲吧
+      - 介绍一下
+    arrival_guide_no_patterns:
+      - 不用了
+      - 不用
+      - 先不用
+      - 不需要
+      - 不了
+    arrival_guide_accept_text: "好的，我来为您介绍。"
+    arrival_guide_decline_text: "好的，如果您想了解这件展品，可以直接问我。"

@@ -1,0 +1,42 @@
+museum_ui:
+  ros__parameters:
+    sign_topic: /sign
+    http_port: 8765
+    navigation_status_topic: /museum_navigation/status_summary
+    tts_busy_topic: /museum_guide/tts_busy
+    device_state_topic: /museum_guide/device_state
+    start_speaking_topic: /museum_guide/start_speaking
+    end_speaking_topic: /museum_guide/end_speaking
+    health_expected_nodes:
+      - museum_ui
+      - museum_guide
+      - museum_navigation_manager
+      - amcl_global_localizer
+      - planner_server
+      - controller_server
+      - bt_navigator
+    exhibits:
+      exhibit_001:
+        name: 越王勾践剑
+        era: 春秋晚期
+        location: 湖北江陵望山一号楚墓
+        dimensions: 通长55.7 cm，宽4.6 cm，重875 g
+        material: 青铜
+        description: 越王勾践剑，春秋晚期越国青铜兵器，被誉为「天下第一剑」。剑身满饰黑色菱形暗格花纹，剑格两面分别镶嵌蓝色琉璃和绿松石，近剑格处有八字错金鸟篆铭文——「越王鸠浅 自作用剑」。历经两千四百余年，出土时保存极为完好，剑刃依然锋利无比。
+        image: images/yuewang_goujian_sword_pic.png
+      exhibit_002:
+        name: 三星堆金面铜人像
+        era: 商代晚期
+        location: 四川广汉三星堆遗址二号祭祀坑
+        dimensions: 通高41 cm
+        material: 青铜鎏金
+        description: 三星堆金面铜人像出土于四川广汉三星堆遗址二号祭祀坑，青铜头像覆以纯金面罩，体现了古蜀文明独特的黄金崇拜、祭祀体系和高度青铜铸造水平。
+        image: images/sanxingdui_golden_head_pic.png
+      exhibit_003:
+        name: 后母戊鼎
+        era: 商代晚期
+        location: 河南安阳殷墟
+        dimensions: 通高133 cm，重832.84 kg
+        material: 青铜
+        description: 后母戊鼎是商代晚期青铜礼器，重达832.84千克，是目前已知中国古代最重的单体青铜礼器，代表了商代青铜文明、王权礼制和范铸工艺的巅峰。
+        image: images/houmuwu_ding_pic.png

@@ -1,0 +1,75 @@
+schema_version: 1.0.0
+map_source: museum_map_v5
+bounds:
+  frame: map
+  x_min: -8.36
+  y_min: -9.28
+  x_max: 28.440000000000005
+  y_max: 23.770000000000003
+exhibits:
+- id: exhibit_003
+  frame: map
+  label: exhibit_003
+  region:
+    x_min: 9.483729996779898
+    y_min: -1.2801393896608781
+    x_max: 11.596270003220107
+    y_max: -0.029860610339120575
+  metadata:
+    exhibit_box:
+      center_x: 10.540000000000003
+      center_y: -0.6549999999999994
+      width: 2.0
+      height: 1.0
+      yaw: -0.12970253715591198
+    exhibit_position:
+      x: 10.540000000000003
+      y: -0.6549999999999994
+  pose:
+    x: 10.440000000000001
+    y: -0.35499999999999865
+    yaw: 1.4840579881189118
+- id: exhibit_001
+  frame: map
+  label: exhibit_001
+  region:
+    x_min: 8.85762643159547
+    y_min: 3.02448689899592
+    x_max: 9.722373568404532
+    y_max: 5.5655131010040835
+  metadata:
+    exhibit_box:
+      center_x: 9.290000000000001
+      center_y: 4.295000000000002
+      width: 0.6999999999999993
+      height: 2.5
+      yaw: -0.06656816377582377
+    exhibit_position:
+      x: 9.290000000000001
+      y: 4.295000000000002
+  pose:
+    x: 10.040000000000003
+    y: 4.145000000000001
+    yaw: -0.09772690735871876
+- id: exhibit_002
+  frame: map
+  label: exhibit_002
+  region:
+    x_min: 9.007839806187249
+    y_min: 6.113357124658282
+    x_max: 9.972160193812751
+    y_max: 8.576642875341719
+  metadata:
+    exhibit_box:
+      center_x: 9.49
+      center_y: 7.345000000000001
+      width: 0.6999999999999993
+      height: 2.3999999999999986
+      yaw: -0.11220281499725393
+    exhibit_position:
+      x: 9.49
+      y: 7.345000000000001
+  pose:
+    x: 10.440000000000001
+    y: 7.145000000000001
+    yaw: -0.13040330788913349

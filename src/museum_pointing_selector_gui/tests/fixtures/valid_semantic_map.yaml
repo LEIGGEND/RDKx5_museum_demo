@@ -1,0 +1,28 @@
+schema_version: "1.0.0"
+map_source: museum_map
+bounds:
+  frame: map
+  x_min: -6.65
+  y_min: -8.20
+  x_max:  6.45
+  y_max:  2.30
+exhibits:
+  - id: exhibit_alpha
+    frame: map
+    label: Alpha exhibit
+    pose:
+      x: 0.0
+      y: 0.0
+      yaw: 0.0
+    aliases:
+      - exhibit_alpha
+  - id: exhibit_beta
+    frame: map
+    label: Beta exhibit
+    region:
+      x_min: 1.0
+      y_min: 1.0
+      x_max: 2.0
+      y_max: 2.0
+    aliases:
+      - exhibit_beta
